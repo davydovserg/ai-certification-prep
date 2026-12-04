@@ -55,20 +55,20 @@ function runGen(){
 const cand=list=>list.map((c,i)=>`<div class="cand${i===0?" pk":""}"><b>${c[0]}</b><div class="tr"><i></i></div><span>${c[1]} %</span></div>`).join("");
 
 /* views */
-const RINGS=`<svg viewBox="0 0 820 168" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true"><g stroke="#f5c518" stroke-width="2.5"><path d="M640 190C590 150 520 144 440 158" stroke-opacity="1"/><path d="M640 190C690 150 760 144 840 158" stroke-opacity="1"/><path d="M640 174C590 134 520 128 440 142" stroke-opacity="0.55"/><path d="M640 174C690 134 760 128 840 142" stroke-opacity="0.55"/><path d="M640 158C590 118 520 112 440 126" stroke-opacity="0.3"/><path d="M640 158C690 118 760 112 840 126" stroke-opacity="0.3"/><path d="M640 190V160" stroke-opacity=".6"/></g><g stroke="#f5c518" stroke-width="1.5"><path d="M500 118L640 26" stroke-opacity=".7"/><path d="M540 100L640 26" stroke-opacity=".7"/><path d="M740 100L640 26" stroke-opacity=".7"/><path d="M780 118L640 26" stroke-opacity=".7"/></g><g fill="#f5c518"><circle cx="500" cy="118" r="4"/><circle cx="540" cy="100" r="4"/><circle cx="740" cy="100" r="4"/><circle cx="780" cy="118" r="4"/><circle cx="640" cy="26" r="9"/></g></svg>`;
+const RINGS=`<svg viewBox="450 14 380 146" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true"><g stroke="#f5c518" stroke-width="1.6"><path d="M640 146C596 112 532 108 470 118" stroke-opacity="0.6"/><path d="M640 146C684 112 748 108 810 118" stroke-opacity="0.6"/><path d="M640 134C596 100 532 96 470 106" stroke-opacity="0.35"/><path d="M640 134C684 100 748 96 810 106" stroke-opacity="0.35"/><path d="M640 122C596 88 532 84 470 94" stroke-opacity="0.18"/><path d="M640 122C684 88 748 84 810 94" stroke-opacity="0.18"/><path d="M640 146V128" stroke-opacity=".4"/></g><g stroke="#f5c518" stroke-width="1" stroke-opacity=".35"><path d="M520 96L640 34"/><path d="M556 82L640 34"/><path d="M724 82L640 34"/><path d="M760 96L640 34"/></g><g fill="#f5c518" fill-opacity=".7"><circle cx="520" cy="96" r="2.6"/><circle cx="556" cy="82" r="2.6"/><circle cx="724" cy="82" r="2.6"/><circle cx="760" cy="96" r="2.6"/><circle cx="640" cy="34" r="5" fill-opacity="1"/></g></svg>`;
 function obanner(crumbs,title,sub,active,extra){
   const L=st.lang;
   return `<div class="wrap"><nav class="crumbs" aria-label="breadcrumb"><a href="#">⌂</a>${crumbs.map(c=>`<i>/</i>${c[1]?`<a href="${c[1]}">${c[0]}</a>`:`<span>${c[0]}</span>`}`).join("")}</nav></div>
-  <section class="oband"><div class="wrap"><h1>${title}</h1>${sub?`<p>${sub}</p>`:""}${extra||""}</div>${RINGS}</section>
-  <nav class="otabs"><div class="wrap"><a href="#"${active==="home"?' class="on"':""}>${T("about")}</a>${CATALOG.map(c=>`<a href="#${c.id}"${active===c.id?' class="on"':""}>${c.t[L]}</a>`).join("")}</div></nav>
+  <section class="oband${active==="home"?" home":""}"><div class="wrap">${active==="home"?`<span class="bk">${T("brand")} · ${T("progNote")}</span>`:""}<h1>${title}</h1>${sub?`<p>${sub}</p>`:""}${extra||""}</div>${RINGS}</section>
+  ${active==="home"?"":`<nav class="otabs"><div class="wrap"><a href="#"${active==="home"?' class="on"':""}>${T("about")}</a>${CATALOG.map(c=>`<a href="#${c.id}"${active===c.id?' class="on"':""}>${c.t[L]}</a>`).join("")}</div></nav>`}
   ${active==="home"?"":`<div class="msel"><div class="wrap"><label><span>${T("pickCourse")}</span><select onchange="location.hash=this.value"><option value=""${active==="home"?" selected":""}>${T("about")}</option>${CATALOG.map((c,i)=>`<option value="${c.id}"${active===c.id?" selected":""}>${i+1}. ${c.t[L]}</option>`).join("")}</select></label></div></div>`}`;
 }
 function home(){
   const L=st.lang;
-  app.innerHTML=obanner([[T("about")]],T("brand"),T("heroSub"),"home",`<div class="bcta"><a class="btn y" href="#c1">${T("start")} →</a><a class="blink" href="#courses">${T("seeCourses")}</a></div>`)+`<section class="wrap band"><div class="intro">
-   <div><h2 class="h2r">${T("introH")}</h2><p class="lead">${T("heroLead")}</p>
+  app.innerHTML=obanner([[T("about")]],T("introH"),T("heroSub"),"home",`<div class="bcta"><a class="btn y" href="#c1">${T("start")} →</a><a class="blink" href="#courses">${T("seeCourses")}</a></div>`)+`<section class="wrap band"><div class="intro">
+   <div><p class="lead big">${T("heroLead")}</p>
    <ul class="pts">${T("introPts").map(x=>`<li>${x}</li>`).join("")}</ul>
-   <div class="row"><a class="btn" href="#c1">${T("start")}</a><a class="btn g" href="#courses">${T("seeCourses")}</a></div></div>
+   </div>
    <aside class="progbox"><h3>${T("prog")}</h3>${CATALOG.map((c,i)=>`<a href="#${c.id}"><b>${i+1}</b><span>${c.t[L]}</span><em>${c.n} ${T("lessons")}</em></a>`).join("")}<small>${T("progNote")}</small></aside>
   </div></section>
   <section class="band" id="try"><div class="wrap tryw">
