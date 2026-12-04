@@ -56,15 +56,16 @@ const cand=list=>list.map((c,i)=>`<div class="cand${i===0?" pk":""}"><b>${c[0]}<
 
 /* views */
 const RINGS=`<svg viewBox="0 0 820 168" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true"><g stroke="#f5c518" stroke-width="2.5"><path d="M640 190C590 150 520 144 440 158" stroke-opacity="1"/><path d="M640 190C690 150 760 144 840 158" stroke-opacity="1"/><path d="M640 174C590 134 520 128 440 142" stroke-opacity="0.55"/><path d="M640 174C690 134 760 128 840 142" stroke-opacity="0.55"/><path d="M640 158C590 118 520 112 440 126" stroke-opacity="0.3"/><path d="M640 158C690 118 760 112 840 126" stroke-opacity="0.3"/><path d="M640 190V160" stroke-opacity=".6"/></g><g stroke="#f5c518" stroke-width="1.5"><path d="M500 118L640 26" stroke-opacity=".7"/><path d="M540 100L640 26" stroke-opacity=".7"/><path d="M740 100L640 26" stroke-opacity=".7"/><path d="M780 118L640 26" stroke-opacity=".7"/></g><g fill="#f5c518"><circle cx="500" cy="118" r="4"/><circle cx="540" cy="100" r="4"/><circle cx="740" cy="100" r="4"/><circle cx="780" cy="118" r="4"/><circle cx="640" cy="26" r="9"/></g></svg>`;
-function obanner(crumbs,title,sub,active){
+function obanner(crumbs,title,sub,active,extra){
   const L=st.lang;
   return `<div class="wrap"><nav class="crumbs" aria-label="breadcrumb"><a href="#">⌂</a>${crumbs.map(c=>`<i>/</i>${c[1]?`<a href="${c[1]}">${c[0]}</a>`:`<span>${c[0]}</span>`}`).join("")}</nav></div>
-  <section class="oband"><div class="wrap"><h1>${title}</h1>${sub?`<p>${sub}</p>`:""}</div>${RINGS}</section>
-  <nav class="otabs"><div class="wrap"><a href="#"${active==="home"?' class="on"':""}>${T("about")}</a>${CATALOG.map(c=>`<a href="#${c.id}"${active===c.id?' class="on"':""}>${c.t[L]}</a>`).join("")}</div></nav>`;
+  <section class="oband"><div class="wrap"><h1>${title}</h1>${sub?`<p>${sub}</p>`:""}${extra||""}</div>${RINGS}</section>
+  <nav class="otabs"><div class="wrap"><a href="#"${active==="home"?' class="on"':""}>${T("about")}</a>${CATALOG.map(c=>`<a href="#${c.id}"${active===c.id?' class="on"':""}>${c.t[L]}</a>`).join("")}</div></nav>
+  ${active==="home"?"":`<div class="msel"><div class="wrap"><label><span>${T("pickCourse")}</span><select onchange="location.hash=this.value"><option value=""${active==="home"?" selected":""}>${T("about")}</option>${CATALOG.map((c,i)=>`<option value="${c.id}"${active===c.id?" selected":""}>${i+1}. ${c.t[L]}</option>`).join("")}</select></label></div></div>`}`;
 }
 function home(){
   const L=st.lang;
-  app.innerHTML=obanner([[T("about")]],T("brand"),"","home")+`<section class="wrap band"><div class="intro">
+  app.innerHTML=obanner([[T("about")]],T("brand"),T("heroSub"),"home",`<div class="bcta"><a class="btn y" href="#c1">${T("start")} →</a><a class="blink" href="#courses">${T("seeCourses")}</a></div>`)+`<section class="wrap band"><div class="intro">
    <div><h2 class="h2r">${T("introH")}</h2><p class="lead">${T("heroLead")}</p>
    <ul class="pts">${T("introPts").map(x=>`<li>${x}</li>`).join("")}</ul>
    <div class="row"><a class="btn" href="#c1">${T("start")}</a><a class="btn g" href="#courses">${T("seeCourses")}</a></div></div>
@@ -119,14 +120,18 @@ async function lesson(id,num){
   let d;try{d=await loadCourse(id)}catch(e){return failLoad()}
   const i=num-1,l=d.lessons[i];if(!l)return course(id);
   const lid=id+"-"+num,L=st.lang;
-  app.innerHTML=obanner([[T("navCourses"),"#courses"],[c.t[L],"#"+id],[T("lessonN")+" "+num]],l.t,`${T("lessonN")} ${num} / ${d.lessons.length} · ${l.min} ${T("min")}`,id)+`<section class="wrap band"><article class="read">
+  app.innerHTML=obanner([[T("navCourses"),"#courses"],[c.t[L],"#"+id],[T("lessonN")+" "+num]],l.t,`${T("lessonN")} ${num} / ${d.lessons.length} · ${l.min} ${T("min")}`,id)+`<section class="wrap band lgrid"><article class="read">
   <div class="key"><small>${T("keyIdea")}</small>${l.key}</div>
   <div class="txt">${blocks(l.body)}</div>
   <div class="task"><h2>${T("task")}</h2><p>${l.task}</p><p class="mut" style="font-size:15px">${T("taskHint")}</p><button class="btn g" id="ansBtn" type="button">${T("showAns")}</button><div class="ans" id="ans" hidden><b>${T("sample")}</b>${l.ans}</div></div>
   <div class="quiz"><div><h2>${T("quiz")}</h2><p class="mut" id="qState" style="margin:0">${st.done[lid]?`<span class="done-msg"><i>✓</i>${T("lessonDone")}</span>`:T("quizHint")}</p></div>
   ${l.q.map((q,qi)=>{const o=shuffle([0,1,2,3]);return `<div class="q" data-q="${qi}"><p>${qi+1}. ${q[0]}</p><div class="opts">${o.map(x=>`<button type="button" class="opt" data-ok="${x===0?1:0}">${q[x+1]}</button>`).join("")}</div><div class="why" hidden></div></div>`}).join("")}</div>
   <div class="nav2"><a class="btn g" href="#${i>0?id+"-"+i:id}">${i>0?"← "+T("prev"):T("toCourse")}</a><a class="btn" href="#${i<d.lessons.length-1?id+"-"+(num+1):id+"-exam"}">${i<d.lessons.length-1?T("next")+" →":T("toExam")+" →"}</a></div>
-  </article></section>`;
+  </article>
+  <aside class="lside"><div class="ls-in"><small>${T("courseLessons")}</small><b class="ls-t">${c.t[L]}</b>
+   <div class="bar"><i style="width:${doneIn(id)/d.lessons.length*100}%"></i></div>
+   <ol>${d.lessons.map((x,j)=>`<li class="${j===i?"on":""}${st.done[id+"-"+(j+1)]?" ok":""}"><a href="#${id}-${j+1}"><em>${st.done[id+"-"+(j+1)]?"✓":j+1}</em><span>${x.t}</span></a></li>`).join("")}</ol>
+   <a class="btn g" href="#${id}-exam">${T("toExam")} →</a></div></aside></section>`;
   if(window.DEMOS)app.querySelectorAll(".demo").forEach(el=>{const f=DEMOS[el.dataset.demo];if(f)try{f(el,st.lang)}catch(e){console.error(e)}});
   $("#ansBtn").addEventListener("click",e=>{const a=$("#ans");a.hidden=!a.hidden;e.currentTarget.textContent=a.hidden?T("showAns"):T("hideAns")});
   const right=new Set();
@@ -261,8 +266,11 @@ document.addEventListener("click",e=>{
   const c=e.target.closest(".cert");if(!c||!czMQ.matches||e.target.closest("input,button,a"))return;
   const o=document.createElement("div");o.className="cz";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
   o.innerHTML=`<button type="button" class="czx" aria-label="${T("close")}">×</button>`;
-  const k=c.cloneNode(true);k.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));o.appendChild(k);
+  const k=c.cloneNode(true);k.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));
+  const w=document.createElement("div");w.className="czin";w.appendChild(k);o.appendChild(w);
+  o.insertAdjacentHTML("beforeend",`<p class="czp">${T("panHint")}</p>`);
   document.body.appendChild(o);document.documentElement.style.overflow="hidden";
+  o.scrollLeft=(o.scrollWidth-o.clientWidth)/2;o.scrollTop=(o.scrollHeight-o.clientHeight)/2;
 });
 addEventListener("keydown",e=>{if(e.key==="Escape")czClose()});
 
