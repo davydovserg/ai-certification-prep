@@ -55,7 +55,7 @@ function runGen(){
 const cand=list=>list.map((c,i)=>`<div class="cand${i===0?" pk":""}"><b>${c[0]}</b><div class="tr"><i></i></div><span>${c[1]} %</span></div>`).join("");
 
 /* views */
-const RINGS=`<svg viewBox="0 0 820 168" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true"><circle cx="470" cy="84" r="170" stroke="#f5c518" stroke-width="3"/><circle cx="620" cy="84" r="170" stroke="#f5c518" stroke-width="3"/><circle cx="770" cy="84" r="170" stroke="#f5c518" stroke-width="3" opacity=".5"/></svg>`;
+const RINGS=`<svg viewBox="0 0 820 168" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true"><g stroke="#f5c518" stroke-width="2.5"><path d="M640 190C590 150 520 144 440 158" stroke-opacity="1"/><path d="M640 190C690 150 760 144 840 158" stroke-opacity="1"/><path d="M640 174C590 134 520 128 440 142" stroke-opacity="0.55"/><path d="M640 174C690 134 760 128 840 142" stroke-opacity="0.55"/><path d="M640 158C590 118 520 112 440 126" stroke-opacity="0.3"/><path d="M640 158C690 118 760 112 840 126" stroke-opacity="0.3"/><path d="M640 190V160" stroke-opacity=".6"/></g><g stroke="#f5c518" stroke-width="1.5"><path d="M500 118L640 26" stroke-opacity=".7"/><path d="M540 100L640 26" stroke-opacity=".7"/><path d="M740 100L640 26" stroke-opacity=".7"/><path d="M780 118L640 26" stroke-opacity=".7"/></g><g fill="#f5c518"><circle cx="500" cy="118" r="4"/><circle cx="540" cy="100" r="4"/><circle cx="740" cy="100" r="4"/><circle cx="780" cy="118" r="4"/><circle cx="640" cy="26" r="9"/></g></svg>`;
 function obanner(crumbs,title,sub,active){
   const L=st.lang;
   return `<div class="wrap"><nav class="crumbs" aria-label="breadcrumb"><a href="#">⌂</a>${crumbs.map(c=>`<i>/</i>${c[1]?`<a href="${c[1]}">${c[0]}</a>`:`<span>${c[0]}</span>`}`).join("")}</nav></div>
@@ -70,6 +70,10 @@ function home(){
    <div class="row"><a class="btn" href="#c1">${T("start")}</a><a class="btn g" href="#courses">${T("seeCourses")}</a></div></div>
    <aside class="progbox"><h3>${T("prog")}</h3>${CATALOG.map((c,i)=>`<a href="#${c.id}"><b>${i+1}</b><span>${c.t[L]}</span><em>${c.n} ${T("lessons")}</em></a>`).join("")}<small>${T("progNote")}</small></aside>
   </div></section>
+  <section class="band" id="try"><div class="wrap tryw">
+   <div class="sh"><span class="kick">${T("tryKick")}</span><h2>${T("tryH")}</h2><p>${T("tryLead")}</p><a class="btn g" href="#c6">${T("tryMore")}</a></div>
+   <div class="demo" data-demo="next"></div>
+  </div></section>
   <section class="band alt" id="courses"><div class="wrap">
    <div class="sh"><h2>${T("catTitle")}</h2><p>${T("catLead")}</p></div>
    <div class="cat">${CATALOG.map((c,i)=>{const d=doneIn(c.id),ex=st.ex[c.id],passed=ex&&ex.date;
@@ -83,6 +87,7 @@ function home(){
    <div class="sh"><h2>${T("howTitle")}</h2><p>${T("howLead")}</p></div>
    <ol class="steps">${T("steps").map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join("")}</ol>
   </div></section>`;
+  if(window.DEMOS)app.querySelectorAll(".demo").forEach(el=>{const f=DEMOS[el.dataset.demo];if(f)try{f(el,st.lang)}catch(e){console.error(e)}});
   scrollTo(0,0);
 }
 
@@ -204,7 +209,7 @@ function certHTML(o){
    <div class="bt">
     <div class="col"><b>${o.date}</b><span>${T("cDate")}</span></div>
     ${seal()}
-    <div class="col"><div class="sg">Sergey Davydov</div><span>Davydov AI</span></div>
+    <div class="col"><div class="sg">${st.lang==="ru"?"Сергей Давыдов":"Sergey Davydov"}</div><span>Davydov AI</span></div>
    </div>
    <div class="ft">${T("cNum")} ${o.cid} · ${T("cScore")} ${o.score} · ${T("cLessons")} ${o.lessons}</div>
   </div></div>`;

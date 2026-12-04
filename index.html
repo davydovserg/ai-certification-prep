@@ -30,7 +30,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 header .wrap{display:flex;align-items:center;gap:28px;min-height:96px;flex-wrap:wrap}
 .logo{display:flex;align-items:stretch;text-decoration:none;margin-right:auto}
 .logo .emb{width:64px;height:64px;display:block}
-.logo .wd{border:2px solid var(--navy);border-left:0;padding:0 14px;display:flex;flex-direction:column;justify-content:center;font:500 15px/1.15 var(--s);color:var(--navy);white-space:nowrap}
+.logo .wd{padding:0 0 0 16px;font-size:19px!important;letter-spacing:.01em;display:flex;flex-direction:column;justify-content:center;font:500 15px/1.15 var(--s);color:var(--navy);white-space:nowrap}
 .logo .wd small{font:400 11px var(--f);color:var(--mut);margin-top:3px}
 .navl{display:flex;gap:8px;flex-wrap:wrap}
 .navl a{text-decoration:none;font:400 15px var(--f);padding:10px 8px;color:var(--ink)}
@@ -53,6 +53,7 @@ header .wrap{display:flex;align-items:center;gap:28px;min-height:96px;flex-wrap:
 .oband{background:var(--navy);color:#fff;position:relative;overflow:hidden}
 .oband .wrap{min-height:clamp(120px,12vw,168px);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;padding-top:24px;padding-bottom:24px}
 .oband h1{color:#fff;font:400 clamp(36px,4.6vw,64px)/1.05 var(--s);max-width:16em}
+.tryw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}.tryw .sh{display:block;border:0;padding:0;margin:0}.tryw .sh p{margin:16px 0 26px;font-size:17px;line-height:1.6}.tryw .demo{margin:0}.kick{display:block;font:500 12px var(--f);letter-spacing:.22em;text-transform:uppercase;color:#8a6d00;margin-bottom:14px}@media(max-width:900px){.tryw{grid-template-columns:minmax(0,1fr);gap:28px}}
 .oband p{margin:10px 0 0;color:#c9d3e0;font-size:16px;max-width:60ch}
 .oband svg{position:absolute;right:0;top:50%;transform:translateY(-50%);height:100%;width:min(58vw,820px);pointer-events:none}
 .otabs{border-bottom:1px solid var(--line);background:#fff}
@@ -257,6 +258,7 @@ body.solo header,body.solo footer,body.solo .rprog{display:none}body.solo{backgr
 .dm-node.done{color:var(--ink);border-color:#8a99ad}.dm-node.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .dm-arr{color:var(--dim)}
 .dm-log{display:grid;gap:6px;font-size:15px;min-height:20px}.dm-log div{animation:dmIn .35s both;padding:8px 12px;background:var(--paper);border-left:3px solid var(--line)}.dm-log b{color:var(--goldd);margin-right:6px;font-weight:500}
+@media(max-width:640px){header .wrap{flex-wrap:nowrap;gap:10px}.logo .wd{font-size:16px!important;padding-left:10px}.lang button{padding:6px 8px;font-size:12px}.oband svg{opacity:.28!important}.dm-bar{grid-template-columns:minmax(64px,90px) 1fr 44px;gap:8px}}
 </style>
 </head>
 <body>
