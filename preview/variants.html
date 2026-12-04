@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Понимать ИИ — 3 направления</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.v{width:1440px;height:900px;position:relative;overflow:hidden;margin:0 auto 40px}
+body.solo .v{display:none;margin:0}body.solo .v.on{display:block}
+
+/* ===== A · АКАДЕМИЯ ===== */
+.a{background:#f3efe6;color:#16140f}
+.a .bar{position:absolute;left:96px;right:96px;top:40px;display:flex;justify-content:space-between;align-items:center;font:500 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:#6b6457}
+.a .bar b{color:#16140f;font:600 20px "Cormorant Garamond";letter-spacing:.02em;text-transform:none}
+.a .bar nav{display:flex;gap:36px}
+.a .rule{position:absolute;left:96px;right:96px;top:88px;border-top:1px solid #16140f}
+.a .rule2{position:absolute;left:96px;right:96px;top:92px;border-top:1px solid #16140f}
+.a .eyebrow{position:absolute;left:96px;top:168px;font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:#7a2a1c}
+.a h1{position:absolute;left:92px;top:200px;width:760px;font:500 104px/0.98 "Cormorant Garamond";letter-spacing:-.02em}
+.a h1 em{font-style:italic;color:#7a2a1c}
+.a .lead{position:absolute;left:96px;top:560px;width:520px;font:400 18px/1.6 Inter;color:#4a4439}
+.a .cta{position:absolute;left:96px;top:690px;display:flex;gap:28px;align-items:center}
+.a .cta .p{background:#16140f;color:#f3efe6;padding:18px 30px;font:500 15px Inter;letter-spacing:.02em}
+.a .cta .s{font:500 15px Inter;border-bottom:1px solid #16140f;padding-bottom:3px}
+.a .cat{position:absolute;left:928px;top:168px;width:416px}
+.a .cat h4{font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:#6b6457;padding-bottom:14px;border-bottom:1px solid #16140f}
+.a .cat li{list-style:none;display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;padding:17px 0;border-bottom:1px solid #cfc7b6}
+.a .cat .n{font:500 15px "Cormorant Garamond";color:#7a2a1c;font-style:italic}
+.a .cat .t{font:500 22px/1.15 "Cormorant Garamond"}
+.a .cat .m{font:400 12px Inter;color:#6b6457;letter-spacing:.04em}
+.a .foot{position:absolute;left:96px;right:96px;bottom:40px;display:flex;justify-content:space-between;font:500 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:#6b6457;border-top:1px solid #cfc7b6;padding-top:18px}
+.a .seal{position:absolute;left:770px;top:600px;width:132px;height:132px}
+
+/* ===== B · ЛАБОРАТОРИЯ ===== */
+.b{background:#0a0b0d;color:#e9eaec}
+.b::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 70% 80% at 72% 50%,#000 30%,transparent 75%)}
+.b .bar{position:absolute;left:96px;right:96px;top:36px;display:flex;justify-content:space-between;align-items:center;font:400 12px "IBM Plex Mono";letter-spacing:.06em;color:#8a8e95}
+.b .bar b{font:600 17px "Inter Tight";color:#fff;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.b .bar b i{width:9px;height:9px;background:#c6ff3d;border-radius:50%}
+.b .bar nav{display:flex;gap:32px}
+.b .tag{position:absolute;left:96px;top:190px;font:400 12px "IBM Plex Mono";color:#c6ff3d;letter-spacing:.08em}
+.b h1{position:absolute;left:92px;top:222px;font:500 128px/.92 "Inter Tight";letter-spacing:-.055em}
+.b h1 span{color:#5d626b}
+.b .lead{position:absolute;left:96px;top:536px;width:470px;font:400 17px/1.65 Inter;color:#a3a7ad}
+.b .cta{position:absolute;left:96px;top:666px;display:flex;gap:36px;align-items:center;font:500 15px Inter}
+.b .cta .p{color:#0a0b0d;background:#e9eaec;padding:16px 26px;border-radius:4px}
+.b .cta .s{color:#e9eaec;display:flex;gap:10px;align-items:center}
+.b .viz{position:absolute;left:700px;top:120px;width:660px;height:620px}
+.b .viz text{font:400 13px "IBM Plex Mono";fill:#8a8e95}
+.b .viz .hot{fill:#e9eaec}
+.b .meta{position:absolute;left:96px;right:96px;bottom:36px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #1e2126;padding-top:20px;font:400 12px "IBM Plex Mono";color:#6d717a}
+.b .meta b{display:block;font:500 26px "Inter Tight";color:#e9eaec;letter-spacing:-.02em;margin-bottom:4px}
+
+/* ===== C · КАМПУС ===== */
+.c{background:#f4f4f1;color:#0d0d0d}
+.c .bar{position:absolute;left:64px;right:64px;top:34px;display:flex;justify-content:space-between;font:500 14px "Inter Tight"}
+.c .bar nav{display:flex;gap:28px}
+.c h1{position:absolute;left:56px;top:80px;font:900 196px/.86 "Inter Tight";letter-spacing:-.07em}
+.c h1 i{font-style:normal;color:#ff4f1a}
+.c .side{position:absolute;right:64px;top:128px;width:330px;font:500 19px/1.4 "Inter Tight";letter-spacing:-.01em}
+.c .side .btn{display:inline-block;margin-top:26px;background:#0d0d0d;color:#f4f4f1;padding:15px 22px;font:600 15px "Inter Tight"}
+.c .grid{position:absolute;left:64px;right:64px;bottom:56px;display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid #0d0d0d}
+.c .cell{padding:18px 18px 0 0;height:250px;position:relative;border-right:1px solid #cfcfca;margin-right:18px}
+.c .cell:last-child{border-right:0;margin-right:0}
+.c .cell .n{font:800 96px/1 "Inter Tight";letter-spacing:-.06em;color:#dcdcd6}
+.c .cell.on .n{color:#ff4f1a}
+.c .cell .t{margin-top:20px;font:600 19px/1.15 "Inter Tight";letter-spacing:-.015em}
+.c .cell .m{position:absolute;bottom:18px;font:500 12px Inter;color:#6a6a66}
+.c .lbl{position:absolute;left:64px;bottom:314px;font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase}
+.c .lbl2{position:absolute;right:64px;bottom:314px;font:500 12px Inter;color:#6a6a66}
+</style></head><body>
+
+<!-- A -->
+<section class="v a" id="A">
+ <div class="bar"><b>Понимать ИИ</b><nav><span>Программа</span><span>Как учиться</span><span>Сертификат</span><span>RU · EN · ՀԱՅ</span></nav></div>
+ <div class="rule"></div><div class="rule2"></div>
+ <div class="eyebrow">Школа подготовки к сертификатам по ИИ</div>
+ <h1>Не пользоваться ИИ, а&nbsp;<em>понимать</em> его.</h1>
+ <p class="lead">Шесть курсов по программам Anthropic, ЮНЕСКО и Оксфорда — пересказанных ясным языком, с заданиями, разбором и экзаменом.</p>
+ <div class="cta"><span class="p">Начать с первого курса</span><span class="s">Смотреть программу</span></div>
+ <svg class="seal" viewBox="0 0 132 132"><defs><path id="ca" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><circle cx="66" cy="66" r="63" fill="none" stroke="#7a2a1c" stroke-width="1"/><circle cx="66" cy="66" r="40" fill="none" stroke="#7a2a1c" stroke-width="1"/><text font-family="Inter" font-size="9.5" letter-spacing="3" fill="#7a2a1c"><textPath href="#ca">ПОНИМАТЬ ИИ · DAVYDOV AI · MMXXVI ·</textPath></text><text x="66" y="76" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-size="30" fill="#7a2a1c">ПИ</text></svg>
+ <div class="cat"><h4>Программа · 6 курсов</h4><ul>
+  <li><span class="n">I</span><span class="t">Claude Code: основы</span><span class="m">11 уроков</span></li>
+  <li><span class="n">II</span><span class="t">Claude Code в деле</span><span class="m">8 уроков</span></li>
+  <li><span class="n">III</span><span class="t">AI Fluency: работать с ИИ</span><span class="m">8 уроков</span></li>
+  <li><span class="n">IV</span><span class="t">Этика ИИ</span><span class="m">9 уроков</span></li>
+  <li><span class="n">V</span><span class="t">ИИ в госуправлении</span><span class="m">6 уроков</span></li>
+  <li><span class="n">VI</span><span class="t">Понимать ИИ · итоговый</span><span class="m">10 уроков</span></li></ul></div>
+ <div class="foot"><span>52 урока</span><span>156 экзаменационных вопросов</span><span>Сертификат по каждому курсу</span><span>Автор — Сергей Давыдов</span></div>
+</section>
+
+<!-- B -->
+<section class="v b" id="B">
+ <div class="bar"><b><i></i>Понимать ИИ</b><nav><span>Курсы</span><span>Метод</span><span>Сертификат</span><span>RU / EN / ՀԱՅ</span></nav></div>
+ <div class="tag">// школа · 6 курсов · 52 урока</div>
+ <h1>Как думает<br>машина<span>.</span></h1>
+ <p class="lead">Полные курсы по программам Anthropic, ЮНЕСКО и Оксфорда. Внутри — живые модели, которые можно трогать руками: токены, внимание, температура.</p>
+ <div class="cta"><span class="p">Начать обучение</span><span class="s">Программа курсов →</span></div>
+ <svg class="viz" viewBox="0 0 660 620">
+  <g fill="none" stroke-linecap="round">
+   <path d="M60,470 C160,250 400,250 520,470" stroke="#c6ff3d" stroke-width="2.4"/>
+   <path d="M60,470 C130,330 260,330 330,470" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.4"/>
+   <path d="M190,470 C280,300 430,300 520,470" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.2"/>
+   <path d="M330,470 C390,370 470,370 520,470" stroke="#ffffff" stroke-opacity=".3" stroke-width="1.6"/>
+   <path d="M60,470 C230,120 520,140 620,470" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
+   <path d="M190,470 C330,180 560,220 620,470" stroke="#ffffff" stroke-opacity=".06" stroke-width="1"/>
+   <path d="M420,470 C470,400 500,400 520,470" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.2"/>
+  </g>
+  <g>
+   <circle cx="60" cy="470" r="6" fill="#c6ff3d"/><circle cx="190" cy="470" r="3.5" fill="#5d626b"/><circle cx="330" cy="470" r="3.5" fill="#5d626b"/><circle cx="420" cy="470" r="3.5" fill="#5d626b"/><circle cx="520" cy="470" r="6" fill="#e9eaec"/><circle cx="620" cy="470" r="3.5" fill="#5d626b"/>
+   <text x="60" y="505" text-anchor="middle" class="hot">кот</text><text x="190" y="505" text-anchor="middle">не прыгнул</text><text x="330" y="505" text-anchor="middle">на стол,</text><text x="420" y="505" text-anchor="middle">он</text><text x="520" y="505" text-anchor="middle" class="hot">устал</text><text x="620" y="505" text-anchor="middle">.</text>
+   <text x="290" y="262" text-anchor="middle" fill="#c6ff3d" style="fill:#c6ff3d">внимание 0.71</text>
+   <line x1="40" y1="560" x2="640" y2="560" stroke="#1e2126"/>
+   <text x="40" y="590">fig. 1 — на какие слова смотрит модель, когда читает «устал»</text>
+  </g>
+ </svg>
+ <div class="meta"><div><b>6</b>курсов</div><div><b>9</b>живых моделей</div><div><b>156</b>вопросов экзамена</div><div><b>3</b>языка</div></div>
+</section>
+
+<!-- C -->
+<section class="v c" id="C">
+ <div class="bar"><span>Понимать ИИ — школа</span><nav><span>Курсы</span><span>Метод</span><span>Сертификат</span><span>RU EN ՀԱՅ</span></nav></div>
+ <h1>Понимать<br>ИИ<i>.</i></h1>
+ <div class="side">Шесть курсов — от Claude Code до этики и госуправления. Ясным языком, с заданиями, экзаменом и сертификатом.<br><span class="btn">Начать первый курс →</span></div>
+ <div class="lbl">Программа</div><div class="lbl2">52 урока · 3 языка · бесплатно</div>
+ <div class="grid">
+  <div class="cell on"><div class="n">01</div><div class="t">Claude Code: основы</div><div class="m">11 уроков</div></div>
+  <div class="cell"><div class="n">02</div><div class="t">Claude Code в деле</div><div class="m">8 уроков</div></div>
+  <div class="cell"><div class="n">03</div><div class="t">AI Fluency</div><div class="m">8 уроков</div></div>
+  <div class="cell"><div class="n">04</div><div class="t">Этика ИИ</div><div class="m">9 уроков</div></div>
+  <div class="cell"><div class="n">05</div><div class="t">ИИ в госуправлении</div><div class="m">6 уроков</div></div>
+  <div class="cell"><div class="n">06</div><div class="t">Понимать ИИ</div><div class="m">10 уроков · финал</div></div>
+ </div>
+</section>
+<script>const h=location.hash.slice(1);if(h){document.body.classList.add('solo');document.getElementById(h).classList.add('on')}</script>
+</body></html>

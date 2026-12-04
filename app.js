@@ -29,7 +29,7 @@ function staticText(){
   document.documentElement.lang=st.lang==="hy"?"hy":st.lang;
   document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=T(el.dataset.t)});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===st.lang));
-  document.title=T("brand");
+  document.title=T("brand");const mo=document.getElementById("mono");if(mo)mo.textContent=T("brand").split(/\s+/).map(w=>w[0]).join("").toUpperCase();
 }
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.l===st.lang)return;st.lang=b.dataset.l;save();staticText();route(true)});
 
@@ -55,30 +55,35 @@ function runGen(){
 const cand=list=>list.map((c,i)=>`<div class="cand${i===0?" pk":""}"><b>${c[0]}</b><div class="tr"><i></i></div><span>${c[1]} %</span></div>`).join("");
 
 /* views */
+const RINGS=`<svg viewBox="0 0 820 168" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true"><circle cx="470" cy="84" r="170" stroke="#f5c518" stroke-width="3"/><circle cx="620" cy="84" r="170" stroke="#f5c518" stroke-width="3"/><circle cx="770" cy="84" r="170" stroke="#f5c518" stroke-width="3" opacity=".5"/></svg>`;
+function obanner(crumbs,title,sub,active){
+  const L=st.lang;
+  return `<div class="wrap"><nav class="crumbs" aria-label="breadcrumb"><a href="#">⌂</a>${crumbs.map(c=>`<i>/</i>${c[1]?`<a href="${c[1]}">${c[0]}</a>`:`<span>${c[0]}</span>`}`).join("")}</nav></div>
+  <section class="oband"><div class="wrap"><h1>${title}</h1>${sub?`<p>${sub}</p>`:""}</div>${RINGS}</section>
+  <nav class="otabs"><div class="wrap"><a href="#"${active==="home"?' class="on"':""}>${T("about")}</a>${CATALOG.map(c=>`<a href="#${c.id}"${active===c.id?' class="on"':""}>${c.t[L]}</a>`).join("")}</div></nav>`;
+}
 function home(){
   const L=st.lang;
-  app.innerHTML=`<section class="wrap hero">
-  <div class="hgrid">
-   <div><h1 class="gen" id="gen" aria-label="${esc(T("gen").map(s=>s[0]).join(" "))}"></h1><p class="lead">${T("heroLead")}</p>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#c1">${T("start")}</a><a class="btn g" href="#courses">${T("seeCourses")}</a></div></div>
-   <div class="panel" aria-hidden="true"><h4>${T("panelTitle")}</h4><div class="ctx" id="ctx"></div><div id="cands"></div><small>${T("panelNote")}</small></div>
-  </div>
-  <div class="facts">${T("facts").map(f=>`<span>${f}</span>`).join("")}</div>
-  </section>
-  <section class="band" id="courses"><div class="wrap">
+  app.innerHTML=obanner([[T("about")]],T("brand"),"","home")+`<section class="wrap band"><div class="intro">
+   <div><h2 class="h2r">${T("introH")}</h2><p class="lead">${T("heroLead")}</p>
+   <ul class="pts">${T("introPts").map(x=>`<li>${x}</li>`).join("")}</ul>
+   <div class="row"><a class="btn" href="#c1">${T("start")}</a><a class="btn g" href="#courses">${T("seeCourses")}</a></div></div>
+   <aside class="progbox"><h3>${T("prog")}</h3>${CATALOG.map((c,i)=>`<a href="#${c.id}"><b>${i+1}</b><span>${c.t[L]}</span><em>${c.n} ${T("lessons")}</em></a>`).join("")}<small>${T("progNote")}</small></aside>
+  </div></section>
+  <section class="band alt" id="courses"><div class="wrap">
    <div class="sh"><h2>${T("catTitle")}</h2><p>${T("catLead")}</p></div>
    <div class="cat">${CATALOG.map((c,i)=>{const d=doneIn(c.id),ex=st.ex[c.id],passed=ex&&ex.date;
      return `<${c.ready?"a":"div"} class="cc${c.ready?" ready":" soon"}${c.fin?" fin":""}" ${c.ready?`href="#${c.id}"`:""}>
-     <span class="num">${String(i+1).padStart(2,"0")}</span><h3>${c.t[L]}</h3><p>${c.s[L]}</p>
+     <span class="num">${T("course")} ${i+1}</span><h3>${c.t[L]}</h3><p>${c.s[L]}</p>
      ${c.ready&&d?`<div class="bar"><i style="width:${d/c.n*100}%"></i></div>`:""}
      <div class="ft"><span>${c.n} ${T("lessons")}</span><span class="pill">${passed?T("passedC"):c.ready?T("ready"):T("soon")}</span></div></${c.ready?"a":"div"}>`}).join("")}</div>
   </div></section>
   <section class="band" id="cert-show"><div class="wrap certshow"><div><h2 style="font-size:clamp(32px,4.4vw,56px)">${T("certShowTitle")}</h2><p class="lead">${T("certShowLead")}</p></div>${certHTML({course:CATALOG[0].t[L],name:T("sampleName"),score:"31 / 33",date:"04.12.2026",cid:"UAI-C1-7K2QX",lessons:11,sample:1})}</div></section>
-  <section class="band" id="how"><div class="wrap">
+  <section class="band alt" id="how"><div class="wrap">
    <div class="sh"><h2>${T("howTitle")}</h2><p>${T("howLead")}</p></div>
    <ol class="steps">${T("steps").map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join("")}</ol>
   </div></section>`;
-  runGen();
+  scrollTo(0,0);
 }
 
 function notReady(){app.innerHTML=`<section class="wrap band"><a class="crumb" href="#">${T("allCourses")}</a><h1 style="font-size:clamp(36px,5vw,60px);margin-top:20px">${T("notReady")}</h1></section>`}
@@ -88,11 +93,11 @@ async function course(id,toExam){
   const c=cOf(id);if(!c.ready)return notReady();
   let d;try{d=await loadCourse(id)}catch(e){return failLoad()}
   const L=st.lang,dn=doneIn(id),n=qTotal(d),idx=CATALOG.indexOf(c);
-  app.innerHTML=`<section class="wrap band">
-  <div class="chead"><div><a class="crumb" href="#">${T("allCourses")}</a><h1>${c.t[L]}</h1><p class="lead" style="margin-bottom:0">${c.s[L]}</p></div>
-  <div class="stat"><div class="big">${dn}<span> / ${c.n}</span></div><div class="pbar"><i style="width:${dn/c.n*100}%"></i></div><span class="mut">${T("progress")}</span>
-  <div style="margin-top:18px"><a class="btn" href="#${id}-${Math.min(dn+1,c.n)}">${dn?T("next"):T("start")}</a></div></div></div>
-  <div class="list">${d.lessons.map((l,i)=>{const done=st.done[id+"-"+(i+1)];return `<a class="cell${done?" done":""}" href="#${id}-${i+1}"><span class="n">${String(i+1).padStart(2,"0")}</span><span><b>${l.t}</b><small>${l.min} ${T("min")}</small></span><span class="st">✓</span></a>`}).join("")}</div>
+  app.innerHTML=obanner([[T("navCourses"),"#courses"],[c.t[L]]],c.t[L],c.s[L],id)+`<section class="wrap band">
+  <div class="chead"><div><h2 class="h2r">${T("course")} ${idx+1} · ${c.n} ${T("lessons")}</h2>
+  <div class="list" style="border-top:0">${d.lessons.map((l,i)=>{const done=st.done[id+"-"+(i+1)];return `<a class="cell${done?" done":""}" href="#${id}-${i+1}"><span class="n">${i+1}</span><span><b>${l.t}</b><small>${l.min} ${T("min")}</small></span><span class="st">✓</span></a>`}).join("")}</div></div>
+  <aside class="stat"><div class="big">${dn}<span> / ${c.n}</span></div><div class="pbar"><i style="width:${dn/c.n*100}%"></i></div><span class="mut">${T("progress")}</span>
+  <div style="margin-top:22px"><a class="btn" href="#${id}-${Math.min(dn+1,c.n)}">${dn?T("next"):T("lessonN")+" 1"} →</a></div></aside></div>
   <div class="blk" id="exWrap"><h2>${T("exam")}</h2><p class="lead">${T("examLead")(n,need(n))}</p><div id="exBox"><button class="btn" id="exStart" type="button">${T("startExam")}</button></div></div>
   <div class="blk" id="certWrap"></div>
   ${c.link?`<div class="blk"><h2>${T("official")}</h2><p class="lead">${c.p[L]} ${T("officialNote")}</p><a class="btn g" href="${c.link}" target="_blank" rel="noopener">${c.linkT} ↗</a></div>`:c.p?`<div class="blk"><p class="lead">${c.p[L]}</p></div>`:""}
@@ -109,10 +114,7 @@ async function lesson(id,num){
   let d;try{d=await loadCourse(id)}catch(e){return failLoad()}
   const i=num-1,l=d.lessons[i];if(!l)return course(id);
   const lid=id+"-"+num,L=st.lang;
-  app.innerHTML=`<section class="wrap band"><article class="read">
-  <a class="crumb" href="#${id}">← ${c.t[L]}</a>
-  <div class="meta"><span>${T("lessonN")} ${num} / ${d.lessons.length}</span><span>${l.min} ${T("min")}</span></div>
-  <h1>${l.t}</h1>
+  app.innerHTML=obanner([[T("navCourses"),"#courses"],[c.t[L],"#"+id],[T("lessonN")+" "+num]],l.t,`${T("lessonN")} ${num} / ${d.lessons.length} · ${l.min} ${T("min")}`,id)+`<section class="wrap band"><article class="read">
   <div class="key"><small>${T("keyIdea")}</small>${l.key}</div>
   <div class="txt">${blocks(l.body)}</div>
   <div class="task"><h2>${T("task")}</h2><p>${l.task}</p><p class="mut" style="font-size:15px">${T("taskHint")}</p><button class="btn g" id="ansBtn" type="button">${T("showAns")}</button><div class="ans" id="ans" hidden><b>${T("sample")}</b>${l.ans}</div></div>
@@ -160,21 +162,21 @@ function net(seed){
   const r=rng(seed),layers=[4,6,7,6,3],W=460,H=620,nodes=[];
   layers.forEach((n,li)=>{for(let i=0;i<n;i++){nodes.push({x:40+li*(W-80)/(layers.length-1)+(r()-.5)*18,y:60+(i+.5)*(H-120)/n+(r()-.5)*22,l:li,hot:r()>.72})}});
   let e="";
-  for(const a of nodes)for(const b of nodes){if(b.l!==a.l+1)continue;const v=r();if(v<.45)continue;const hot=a.hot&&b.hot;e+=`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${hot?"#c6ff3d":"#2b3036"}" stroke-width="${hot?1.6:.8}" opacity="${hot?.9:.8}"/>`}
-  const c=nodes.map(n=>`<circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.hot?7:4}" fill="${n.hot?"#c6ff3d":"#111418"}" stroke="${n.hot?"#c6ff3d":"#3a3f47"}" stroke-width="1.5"/>${n.hot?`<circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="16" fill="#c6ff3d" opacity=".12"/>`:""}`).join("");
+  for(const a of nodes)for(const b of nodes){if(b.l!==a.l+1)continue;const v=r();if(v<.45)continue;const hot=a.hot&&b.hot;e+=`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${hot?"#c79a00":"#002147"}" stroke-width="${hot?1.4:.6}" opacity="${hot?.55:.1}"/>`}
+  const c=nodes.map(n=>`<circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.hot?5:3}" fill="${n.hot?"#f5c518":"#fff"}" stroke="#002147" stroke-width="1" opacity="${n.hot?.7:.22}"/>`).join("");
   return `<svg class="net" viewBox="0 0 ${W} ${H}" aria-hidden="true">${e}${c}</svg>`;
 }
 function seal(){
   const txt=esc(T("certSeal").repeat(2));
   return `<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-  <circle cx="100" cy="100" r="96" fill="none" stroke="#c6ff3d" stroke-width="1.5"/><circle cx="100" cy="100" r="62" fill="#c6ff3d"/>
-  <g class="rot"><text font-family="Inter,'Noto Sans Armenian',sans-serif" font-size="11.5" font-weight="700" fill="#c6ff3d" letter-spacing="1.2"><textPath href="#sp" textLength="480">${txt}</textPath></text></g>
-  <path d="M74 101 l17 17 l36 -38" fill="none" stroke="#07080a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  <circle cx="100" cy="100" r="96" fill="#fff" stroke="#002147" stroke-width="1.5"/><circle cx="100" cy="100" r="90" fill="none" stroke="#f5c518" stroke-width="1"/><circle cx="100" cy="100" r="62" fill="#002147"/><circle cx="100" cy="100" r="56" fill="none" stroke="#f5c518" stroke-width="1.2"/>
+  <g class="rot"><text font-family="Roboto,'Noto Sans Armenian',sans-serif" font-size="11.5" font-weight="500" fill="#002147" letter-spacing="1.2"><textPath href="#sp" textLength="480">${txt}</textPath></text></g>
+  <path d="M74 101 l17 17 l36 -38" fill="none" stroke="#f5c518" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 function certHTML(o){
-  return `<div class="cert">${net(o.cid)}<div class="fr"></div>${o.sample?`<div class="smp">${T("sample")}</div>`:""}
+  return `<div class="cert"><div class="side"></div><svg class="net" viewBox="0 0 400 400" fill="none" aria-hidden="true"><circle cx="230" cy="170" r="150" stroke="#f5c518" stroke-width="2"/><circle cx="310" cy="170" r="150" stroke="#f5c518" stroke-width="2" opacity=".7"/><circle cx="390" cy="170" r="150" stroke="#002147" stroke-width="1" opacity=".25"/></svg><div class="fr"></div>${o.sample?`<div class="smp">${T("sample")}</div>`:""}
   <div class="in">
-   <div class="tp"><span class="lg"><i></i>${T("brand")}</span><span>${T("cNum")} ${o.cid}</span></div>
+   <div class="tp"><span class="lg"><span class="sq">${T("brand").split(/\s+/).map(w=>w[0]).join("").toUpperCase()}</span><span class="wd">${T("brand")}</span></span><span>${T("cNum")} ${o.cid}</span></div>
    <div class="md"><div class="kd">${T("certKind")}</div><div class="ct">${o.course}</div><div class="lb">${T("issued")}</div><div class="nm" ${o.sample?"":'id="nmOut"'}>${esc(o.name)}</div><div class="ln">${T("certLine")(o.lessons)}</div></div>
    <div class="bt"><div><span>${T("cScore")}</span><b>${o.score}</b></div><div><span>${T("cDate")}</span><b>${o.date}</b></div><div><span>${T("cLessons")}</span><b>${o.lessons}</b></div><div><div class="sg">Sergey Davydov</div></div></div>
   </div>${seal()}</div>`;

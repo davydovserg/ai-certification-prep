@@ -1,6 +1,6 @@
 window.UI={
 ru:{
-brand:"Понимать ИИ",navCourses:"Курсы",navHow:"Как учиться",
+brand:"Понимать ИИ",tag:"Школа подготовки",home:"Главная",about:"О школе",prog:"Программа",progNote:"RU · EN · ՀԱՅ · бесплатно",introH:"Ответственный и осознанный ИИ — от первого запроса до сертификата",introPts:["Освоить работу с ИИ-агентами и современными моделями","Разобраться в этике, правах человека и управлении данными","Подтвердить знания экзаменом и получить сертификат школы"],navCourses:"Курсы",navHow:"Как учиться",
 heroLead:"Школа, собранная из курсов Anthropic, ЮНЕСКО и Оксфорда, которые я прошёл сам. Полные уроки простым языком, задания с разбором, экзамены и сертификаты — на русском, английском и армянском.",
 start:"Начать первый курс",seeCourses:"Все курсы",
 panelTitle:"Модель выбирает следующее слово",panelStart:"Начало текста",panelNote:"Вероятности условные — это демонстрация принципа.",
@@ -25,7 +25,7 @@ loadErr:"Не удалось загрузить курс. Обновите ст�
 gen:[["Понимать",[["Понимать",62],["Знать",21],["Любить",9],["Бояться",8]]],["ИИ",[["ИИ",71],["мир",14],["людей",9],["код",6]]],["—",[["—",48],["и",30],["уже",14],["за",8]]],["значит",[["значит",55],["это",25],["уже",12],["не",8]]],["им",[["им",58],["его",22],["меньше",12],["больше",8]]],["управлять.",[["управлять.",64],["пользоваться.",22],["доверять.",9],["владеть.",5]]]]
 },
 en:{
-brand:"Understand AI",navCourses:"Courses",navHow:"How it works",
+brand:"Understand AI",tag:"Preparation school",home:"Home",about:"About",prog:"Programme",progNote:"RU · EN · ՀԱՅ · free",introH:"Responsible, informed AI — from your first prompt to a certificate",introPts:["Learn to work with AI agents and modern models","Understand ethics, human rights and data governance","Prove your knowledge in an exam and earn the school certificate"],navCourses:"Courses",navHow:"How it works",
 heroLead:"A school built from the Anthropic, UNESCO and Oxford courses I completed myself. Full lessons in plain language, tasks with worked answers, exams and certificates — in Russian, English and Armenian.",
 start:"Start the first course",seeCourses:"All courses",
 panelTitle:"The model picks the next word",panelStart:"Start of text",panelNote:"Probabilities are illustrative — this shows the principle.",
@@ -50,7 +50,7 @@ loadErr:"Could not load the course. Please reload the page.",notReady:"This cour
 gen:[["Understanding",[["Understanding",58],["Using",22],["Fearing",12],["Building",8]]],["AI",[["AI",74],["code",12],["people",8],["data",6]]],["means",[["means",52],["is",31],["starts",11],["gives",6]]],["knowing",[["knowing",47],["being",28],["having",15],["making",10]]],["how",[["how",61],["when",22],["why",11],["what",6]]],["to lead it.",[["to lead it.",57],["to use it.",27],["to trust it.",10],["to own it.",6]]]]
 },
 hy:{
-brand:"Հասկանալ ԱԲ-ն",navCourses:"Դասընթացներ",navHow:"Ինչպես սովորել",
+brand:"Հասկանալ ԱԲ-ն",tag:"Նախապատրաստական դպրոց",home:"Գլխավոր",about:"Դպրոցի մասին",prog:"Ծրագիր",progNote:"RU · EN · ՀԱՅ · անվճար",introH:"Պատասխանատու և գիտակից ԱԲ՝ առաջին հարցումից մինչև վկայական",introPts:["Սովորել աշխատել ԱԲ գործակալների և ժամանակակից մոդելների հետ","Հասկանալ էթիկան, մարդու իրավունքները և տվյալների կառավարումը","Հաստատել գիտելիքները քննությամբ և ստանալ դպրոցի վկայականը"],navCourses:"Դասընթացներ",navHow:"Ինչպես սովորել",
 heroLead:"Դպրոց՝ կառուցված Anthropic-ի, ՅՈՒՆԵՍԿՕ-ի և Օքսֆորդի դասընթացներից, որոնք ես ինքս եմ անցել։ Ամբողջական դասեր պարզ լեզվով, առաջադրանքներ՝ պատասխաններով, քննություններ և վկայականներ՝ ռուսերեն, անգլերեն և հայերեն։",
 start:"Սկսել առաջին դասընթացը",seeCourses:"Բոլոր դասընթացները",
 panelTitle:"Մոդելն ընտրում է հաջորդ բառը",panelStart:"Տեքստի սկիզբ",panelNote:"Հավանականությունները պայմանական են․ սա սկզբունքի ցուցադրություն է։",
