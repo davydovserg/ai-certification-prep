@@ -202,7 +202,7 @@ function route(keep){
   if((m=h.match(/^(c\d)-(\d+)$/))&&cOf(m[1]))lesson(m[1],+m[2]);
   else if((m=h.match(/^(c\d)-exam$/))&&cOf(m[1]))course(m[1],true);
   else if(cOf(h))course(h);
-  else if(/^certificate-(ru|en|hy)$/.test(h)){st.lang=h.slice(-2);staticText();document.body.classList.add("solo");app.innerHTML=certHTML({course:CATALOG[0].t[st.lang],name:T("sampleName"),score:"31 / 33",date:"04.12.2026",cid:"UAI-C1-7K2QX",lessons:11})}
+  else if(/^certificate-(ru|en|hy)(-c[1-6])?$/.test(h)){const m=h.match(/^certificate-(ru|en|hy)(?:-c([1-6]))?$/),i=(+m[2]||1)-1,S=[[11,31,33,"7K2QX"],[8,23,24,"4M9TB"],[8,22,24,"9R3LD"],[9,26,27,"2H8WF"],[6,17,18,"6P1ZC"],[10,29,30,"3N5VY"]][i];st.lang=m[1];staticText();document.body.classList.add("solo");app.innerHTML=certHTML({course:CATALOG[i].t[st.lang],name:T("sampleName"),score:S[1]+" / "+S[2],date:"04.12.2026",cid:"UAI-C"+(i+1)+"-"+S[3],lessons:S[0]})}
   else if(h==="certificate"){app.innerHTML=`<section class="wrap band"><a class="crumb" href="#">${T("allCourses")}</a><h1 style="font-size:clamp(36px,5vw,60px);margin:18px 0 8px">${T("certShowTitle")}</h1><p class="lead">${T("certShowLead")}</p>${certHTML({course:CATALOG[0].t[st.lang],name:T("sampleName"),score:"31 / 33",date:"04.12.2026",cid:"UAI-C1-7K2QX",lessons:11,sample:1})}</section>`;scrollTo(0,0)}
   else{home();if(h==="courses"||h==="how")document.getElementById(h).scrollIntoView();else if(!keep)scrollTo(0,0)}
 }
