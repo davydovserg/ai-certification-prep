@@ -157,7 +157,7 @@ function endExam(id,d){
   cert(id,d);
 }
 
-const EMBLEM=`<svg class="emb" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#002147"/><rect x="3.5" y="3.5" width="57" height="57" fill="none" stroke="#f5c518" stroke-width=".8" opacity=".55"/><circle cx="25.5" cy="32" r="13" fill="none" stroke="#f5c518" stroke-width="1.8"/><circle cx="38.5" cy="32" r="13" fill="none" stroke="#f5c518" stroke-width="1.8"/><circle cx="32" cy="32" r="2.4" fill="#fff"/></svg>`;
+const EMBLEM=`<svg class="emb" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#002147"/><rect x="3.5" y="3.5" width="57" height="57" fill="none" stroke="#f5c518" stroke-width=".8" opacity=".55"/><g fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M32 47C26 43.2 18.5 42.6 11 44.6V22.6C18.5 20.6 26 21.2 32 25ZM32 47C38 43.2 45.5 42.6 53 44.6V22.6C45.5 20.6 38 21.2 32 25Z"/></g><g stroke="#f5c518" stroke-width=".9" stroke-linecap="round"><path d="M17 29.5L32 12.5M17 35.5L32 12.5M47 29.5L32 12.5M47 35.5L32 12.5"/></g><g fill="#f5c518"><circle cx="32" cy="12.5" r="2.8"/><circle cx="17" cy="29.5" r="1.4"/><circle cx="17" cy="35.5" r="1.4"/><circle cx="47" cy="29.5" r="1.4"/><circle cx="47" cy="35.5" r="1.4"/></g></svg>`;
 /* guilloche: banknote-style fine line work, generated once */
 let GUIL="";
 function guilloche(){
@@ -189,7 +189,7 @@ function seal(){
   <circle cx="100" cy="100" r="77" fill="none" stroke="#fff3c4" stroke-width=".8" opacity=".8"/>
   <circle cx="100" cy="100" r="54" fill="none" stroke="#7a5600" stroke-width="1"/>
   <g class="rot"><text font-family="'Source Serif 4','Noto Serif Armenian',serif" font-size="12" font-weight="600" fill="#5a3f00" letter-spacing="2"><textPath href="#sp" textLength="410">${txt}</textPath></text></g>
-  <circle cx="88" cy="100" r="17" fill="none" stroke="#5a3f00" stroke-width="2.4"/><circle cx="112" cy="100" r="17" fill="none" stroke="#5a3f00" stroke-width="2.4"/><circle cx="100" cy="100" r="3.2" fill="#5a3f00"/></svg>`;
+  <g transform="translate(100 102) scale(1.45) translate(-32 -30)"><g fill="none" stroke="#5a3f00" stroke-width="1.9" stroke-linejoin="round"><path d="M32 47C26 43.2 18.5 42.6 11 44.6V22.6C18.5 20.6 26 21.2 32 25ZM32 47C38 43.2 45.5 42.6 53 44.6V22.6C45.5 20.6 38 21.2 32 25Z"/></g><g stroke="#5a3f00" stroke-width="1.1"><path d="M17 29.5L32 12.5M47 29.5L32 12.5"/></g><circle cx="32" cy="12.5" r="3" fill="#5a3f00"/></g></svg>`;
 }
 function certHTML(o){
   return `<div class="cert">${guilloche()}${o.sample?`<div class="smp">${T("sample")}</div>`:""}
