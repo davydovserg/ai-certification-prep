@@ -29,7 +29,7 @@ function staticText(){
   document.documentElement.lang=st.lang==="hy"?"hy":st.lang;
   document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=T(el.dataset.t)});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===st.lang));
-  document.title=T("brand");const mo=document.getElementById("mono");if(mo)mo.textContent=T("brand").split(/\s+/).map(w=>w[0]).join("").toUpperCase();
+  document.title=T("brand");
 }
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.l===st.lang)return;st.lang=b.dataset.l;save();staticText();route(true)});
 
@@ -157,29 +157,57 @@ function endExam(id,d){
   cert(id,d);
 }
 
-function rng(seed){let s=2166136261;for(const ch of seed)s=Math.imul(s^ch.charCodeAt(0),16777619)>>>0;return()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296}
-function net(seed){
-  const r=rng(seed),layers=[4,6,7,6,3],W=460,H=620,nodes=[];
-  layers.forEach((n,li)=>{for(let i=0;i<n;i++){nodes.push({x:40+li*(W-80)/(layers.length-1)+(r()-.5)*18,y:60+(i+.5)*(H-120)/n+(r()-.5)*22,l:li,hot:r()>.72})}});
-  let e="";
-  for(const a of nodes)for(const b of nodes){if(b.l!==a.l+1)continue;const v=r();if(v<.45)continue;const hot=a.hot&&b.hot;e+=`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${hot?"#c79a00":"#002147"}" stroke-width="${hot?1.4:.6}" opacity="${hot?.55:.1}"/>`}
-  const c=nodes.map(n=>`<circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.hot?5:3}" fill="${n.hot?"#f5c518":"#fff"}" stroke="#002147" stroke-width="1" opacity="${n.hot?.7:.22}"/>`).join("");
-  return `<svg class="net" viewBox="0 0 ${W} ${H}" aria-hidden="true">${e}${c}</svg>`;
+const EMBLEM=`<svg class="emb" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#002147"/><rect x="3.5" y="3.5" width="57" height="57" fill="none" stroke="#f5c518" stroke-width=".8" opacity=".55"/><circle cx="25.5" cy="32" r="13" fill="none" stroke="#f5c518" stroke-width="1.8"/><circle cx="38.5" cy="32" r="13" fill="none" stroke="#f5c518" stroke-width="1.8"/><circle cx="32" cy="32" r="2.4" fill="#fff"/></svg>`;
+/* guilloche: banknote-style fine line work, generated once */
+let GUIL="";
+function guilloche(){
+  if(GUIL)return GUIL;
+  const W=1414,H=1000,f=n=>n.toFixed(1);
+  const band=(x0,y0,x1,y1,amp,waves,k)=>{let d="";const L=Math.hypot(x1-x0,y1-y0),nx=-(y1-y0)/L,ny=(x1-x0)/L,N=Math.round(L/3);
+    for(let w=0;w<waves;w++){let p="";for(let i=0;i<=N;i++){const t=i/N,ph=w/waves*Math.PI*2,o=amp*Math.sin(t*L/k+ph)*Math.cos(t*L/(k*7.3)+ph*.5);p+=(i?"L":"M")+f(x0+(x1-x0)*t+nx*o)+","+f(y0+(y1-y0)*t+ny*o)}d+=`<path d="${p}"/>`}return d};
+  const m=46,b=26;
+  let s=`<g fill="none" stroke="#002147" stroke-width=".55" opacity=".5">`;
+  s+=band(m+b,m,W-m-b,m,9,7,11)+band(m+b,H-m,W-m-b,H-m,9,7,11)+band(m,m+b,m,H-m-b,9,7,11)+band(W-m,m+b,W-m,H-m-b,9,7,11);
+  s+=`</g>`;
+  const ros=(cx,cy,R,r,d,n,col,op,sw)=>{let p="";const k=(R-r)/r;for(let i=0;i<=n;i++){const t=i/n*Math.PI*2*r/ gcd(R,r);p+=(i?"L":"M")+f(cx+(R-r)*Math.cos(t)+d*Math.cos(k*t))+","+f(cy+(R-r)*Math.sin(t)-d*Math.sin(k*t))}return `<path d="${p}" fill="none" stroke="${col}" stroke-width="${sw}" opacity="${op}"/>`};
+  function gcd(a,b){return b?gcd(b,a%b):a}
+  [[m,m],[W-m,m],[m,H-m],[W-m,H-m]].forEach(([x,y])=>{s+=ros(x,y,26,6,15,900,"#b8860b",.9,.7)+ros(x,y,20,4,10,700,"#002147",.6,.5)});
+  for(let i=0;i<5;i++)s+=ros(W/2,H/2+20,300-i*28,23+i*2,120-i*14,2400,"#b8860b",.07,.8);
+  s+=`<rect x="${m-12}" y="${m-12}" width="${W-2*m+24}" height="${H-2*m+24}" fill="none" stroke="#002147" stroke-width="1.2"/><rect x="${m+16}" y="${m+16}" width="${W-2*m-32}" height="${H-2*m-32}" fill="none" stroke="#b8860b" stroke-width=".8"/>`;
+  return GUIL=`<svg class="gl" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
 }
 function seal(){
-  const txt=esc(T("certSeal").repeat(2));
-  return `<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-  <circle cx="100" cy="100" r="96" fill="#fff" stroke="#002147" stroke-width="1.5"/><circle cx="100" cy="100" r="90" fill="none" stroke="#f5c518" stroke-width="1"/><circle cx="100" cy="100" r="62" fill="#002147"/><circle cx="100" cy="100" r="56" fill="none" stroke="#f5c518" stroke-width="1.2"/>
-  <g class="rot"><text font-family="Roboto,'Noto Sans Armenian',sans-serif" font-size="11.5" font-weight="500" fill="#002147" letter-spacing="1.2"><textPath href="#sp" textLength="480">${txt}</textPath></text></g>
-  <path d="M74 101 l17 17 l36 -38" fill="none" stroke="#f5c518" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const txt=esc((T("certSeal")+" ").repeat(2)),pts=[];
+  for(let i=0;i<48;i++){const a=i/48*Math.PI*2,r=i%2?92:100;pts.push((100+r*Math.cos(a)).toFixed(1)+","+(100+r*Math.sin(a)).toFixed(1))}
+  return `<svg class="seal" viewBox="0 0 200 250" aria-hidden="true"><defs>
+  <linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6400"/><stop offset=".28" stop-color="#f3d77a"/><stop offset=".5" stop-color="#b8860b"/><stop offset=".72" stop-color="#f8e39a"/><stop offset="1" stop-color="#7a5600"/></linearGradient>
+  <radialGradient id="gi" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f6dd86"/><stop offset=".6" stop-color="#c99a1e"/><stop offset="1" stop-color="#8a6400"/></radialGradient>
+  <path id="sp" d="M100,100 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/></defs>
+  <path d="M70 170 L52 246 L74 232 L88 250 L100 178Z" fill="#002147"/><path d="M130 170 L148 246 L126 232 L112 250 L100 178Z" fill="#0b3366"/>
+  <polygon points="${pts.join(" ")}" fill="url(#gf)"/>
+  <circle cx="100" cy="100" r="82" fill="url(#gi)" stroke="#7a5600" stroke-width="1"/>
+  <circle cx="100" cy="100" r="77" fill="none" stroke="#fff3c4" stroke-width=".8" opacity=".8"/>
+  <circle cx="100" cy="100" r="54" fill="none" stroke="#7a5600" stroke-width="1"/>
+  <g class="rot"><text font-family="'Source Serif 4','Noto Serif Armenian',serif" font-size="12" font-weight="600" fill="#5a3f00" letter-spacing="2"><textPath href="#sp" textLength="410">${txt}</textPath></text></g>
+  <circle cx="88" cy="100" r="17" fill="none" stroke="#5a3f00" stroke-width="2.4"/><circle cx="112" cy="100" r="17" fill="none" stroke="#5a3f00" stroke-width="2.4"/><circle cx="100" cy="100" r="3.2" fill="#5a3f00"/></svg>`;
 }
 function certHTML(o){
-  return `<div class="cert"><div class="side"></div><svg class="net" viewBox="0 0 400 400" fill="none" aria-hidden="true"><circle cx="230" cy="170" r="150" stroke="#f5c518" stroke-width="2"/><circle cx="310" cy="170" r="150" stroke="#f5c518" stroke-width="2" opacity=".7"/><circle cx="390" cy="170" r="150" stroke="#002147" stroke-width="1" opacity=".25"/></svg><div class="fr"></div>${o.sample?`<div class="smp">${T("sample")}</div>`:""}
+  return `<div class="cert">${guilloche()}${o.sample?`<div class="smp">${T("sample")}</div>`:""}
   <div class="in">
-   <div class="tp"><span class="lg"><span class="sq">${T("brand").split(/\s+/).map(w=>w[0]).join("").toUpperCase()}</span><span class="wd">${T("brand")}</span></span><span>${T("cNum")} ${o.cid}</span></div>
-   <div class="md"><div class="kd">${T("certKind")}</div><div class="ct">${o.course}</div><div class="lb">${T("issued")}</div><div class="nm" ${o.sample?"":'id="nmOut"'}>${esc(o.name)}</div><div class="ln">${T("certLine")(o.lessons)}</div></div>
-   <div class="bt"><div><span>${T("cScore")}</span><b>${o.score}</b></div><div><span>${T("cDate")}</span><b>${o.date}</b></div><div><span>${T("cLessons")}</span><b>${o.lessons}</b></div><div><div class="sg">Sergey Davydov</div></div></div>
-  </div>${seal()}</div>`;
+   <div class="hd">${EMBLEM}<span>${T("brand")}</span></div>
+   <div class="kd">${T("certKind")}</div>
+   <div class="lb">${T("issued")}</div>
+   <div class="nm" ${o.sample?"":'id="nmOut"'}>${esc(o.name)}</div>
+   <div class="orn"><i></i><b></b><i></i></div>
+   <div class="ln">${T("certLine")(o.lessons)}</div>
+   <div class="ct">${o.course}</div>
+   <div class="bt">
+    <div class="col"><b>${o.date}</b><span>${T("cDate")}</span></div>
+    ${seal()}
+    <div class="col"><div class="sg">Sergey Davydov</div><span>Davydov AI</span></div>
+   </div>
+   <div class="ft">${T("cNum")} ${o.cid} · ${T("cScore")} ${o.score} · ${T("cLessons")} ${o.lessons}</div>
+  </div></div>`;
 }
 function cert(id,d){
   const c=cOf(id),e=st.ex[id],n=qTotal(d),k=need(n),open=e&&e.best>=k,L=st.lang;
