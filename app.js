@@ -196,6 +196,13 @@ function seal(){
   <g class="rot"><text font-family="'Source Serif 4','Noto Serif Armenian',serif" font-size="12" font-weight="600" fill="#5a3f00" letter-spacing="2"><textPath href="#sp" textLength="410">${txt}</textPath></text></g>
   <g transform="translate(100 102) scale(1.45) translate(-32 -30)"><g fill="none" stroke="#5a3f00" stroke-width="1.9" stroke-linejoin="round"><path d="M32 47C26 43.2 18.5 42.6 11 44.6V22.6C18.5 20.6 26 21.2 32 25ZM32 47C38 43.2 45.5 42.6 53 44.6V22.6C45.5 20.6 38 21.2 32 25Z"/></g><g stroke="#5a3f00" stroke-width="1.1"><path d="M17 29.5L32 12.5M47 29.5L32 12.5"/></g><circle cx="32" cy="12.5" r="3" fill="#5a3f00"/></g></svg>`;
 }
+function signature(){
+  const nm=st.lang==="ru"?"С. Давыдов":"S. Davydov";
+  return `<div class="sg"><svg viewBox="0 0 420 130" aria-label="${nm}" role="img">
+  <text class="sgt" x="22" y="78" transform="rotate(-5 210 70)">${nm}</text>
+  <path class="sgf" d="M326 66C366 50 414 56 402 78C390 98 300 104 200 103C130 102 60 100 8 108"/>
+  <path class="sgd" d="M70 92C130 86 200 85 246 89"/></svg></div>`;
+}
 function certHTML(o){
   return `<div class="cert">${guilloche()}${o.sample?`<div class="smp">${T("sample")}</div>`:""}
   <div class="in">
@@ -209,7 +216,7 @@ function certHTML(o){
    <div class="bt">
     <div class="col"><b>${o.date}</b><span>${T("cDate")}</span></div>
     ${seal()}
-    <div class="col"><div class="sg">${st.lang==="ru"?"Сергей Давыдов":"Sergey Davydov"}</div><span>Davydov AI</span></div>
+    <div class="col">${signature()}<span>${T("cSign")}</span></div>
    </div>
    <div class="ft">${T("cNum")} ${o.cid} · ${T("cScore")} ${o.score} · ${T("cLessons")} ${o.lessons}</div>
   </div></div>`;
@@ -218,7 +225,7 @@ function cert(id,d){
   const c=cOf(id),e=st.ex[id],n=qTotal(d),k=need(n),open=e&&e.best>=k,L=st.lang;
   const w=$("#certWrap");
   w.innerHTML=`<h2>${T("cert")}</h2>`+(open?`<p class="lead">${T("certLead")}</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input type="text" id="nmIn" placeholder="${esc(T("namePh"))}" aria-label="${esc(T("namePh"))}" autocomplete="name"><button class="btn g" id="prBtn" type="button">${T("savePdf")}</button></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input type="text" id="nmIn" placeholder="${esc(T("namePh"))}" aria-label="${esc(T("namePh"))}" autocomplete="name"><button class="btn" id="prBtn" type="button">${T("savePdf")}</button></div><p class="pdfnote">${T("pdfNote")}</p>
   ${certHTML({course:c.t[L],name:st.name||T("namePh"),score:e.best+" / "+e.n,date:e.date,cid:e.cid,lessons:d.lessons.length})}`
   :`<p class="lead">${T("certLock")(k,n)}</p>${certHTML({course:c.t[L],name:T("sampleName"),score:k+" / "+n,date:"—",cid:"UAI-"+id.toUpperCase()+"-00000",lessons:d.lessons.length,sample:1})}`);
   if(!open)return;
@@ -244,3 +251,6 @@ function route(keep){
 addEventListener("hashchange",()=>route());
 staticText();route();
 }
+/* signature draws itself when the certificate scrolls into view */
+const sgIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("go");sgIO.unobserve(e.target)}}),{threshold:.4}):null;
+new MutationObserver(()=>document.querySelectorAll(".cert .sg:not(.go):not([data-o])").forEach(el=>{el.dataset.o=1;sgIO?sgIO.observe(el):el.classList.add("go")})).observe(document.body,{childList:true,subtree:true});

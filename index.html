@@ -6,7 +6,7 @@
 <title>Понимать ИИ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22%23002147%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%2047C26%2043.2%2018.5%2042.6%2011%2044.6V22.6C18.5%2020.6%2026%2021.2%2032%2025ZM32%2047C38%2043.2%2045.5%2042.6%2053%2044.6V22.6C45.5%2020.6%2038%2021.2%2032%2025Z%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2212%22%20r%3D%224.5%22%20fill%3D%22%23f5c518%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Roboto:wght@300;400;500&family=Noto+Serif+Armenian:wght@400;500;600&family=Noto+Sans+Armenian:wght@300;400;500&family=Caveat:wght@600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Roboto:wght@300;400;500&family=Noto+Serif+Armenian:wght@400;500;600&family=Noto+Sans+Armenian:wght@300;400;500&family=Caveat:wght@600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Roboto:wght@300;400;500&family=Noto+Serif+Armenian:wght@400;500;600&family=Noto+Sans+Armenian:wght@300;400;500&family=Caveat:wght@600&display=swap"></noscript>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Roboto:wght@300;400;500&family=Great+Vibes&family=Noto+Serif+Armenian:wght@400;500;600&family=Noto+Sans+Armenian:wght@300;400;500&family=Caveat:wght@600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Roboto:wght@300;400;500&family=Great+Vibes&family=Noto+Serif+Armenian:wght@400;500;600&family=Noto+Sans+Armenian:wght@300;400;500&family=Caveat:wght@600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Roboto:wght@300;400;500&family=Great+Vibes&family=Noto+Serif+Armenian:wght@400;500;600&family=Noto+Sans+Armenian:wght@300;400;500&family=Caveat:wght@600&display=swap"></noscript>
 <style>
 /* VOICE: академический тон уровня Оксфорда — спокойно, строго, с достоинством
    IDEA: страница как программа университетского курса: синяя плашка, вкладки разделов, программа справа
@@ -181,7 +181,17 @@ input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .cert .col>:first-child{width:22cqw;border-bottom:1px solid var(--navy);padding-bottom:.5cqw}
 .cert .col b{font:500 2cqw var(--s);color:var(--navy)}
 .cert .col span{font:500 1cqw var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
-.cert .sg{font:3.5cqw/1 Caveat,cursive;color:var(--navy)}
+.cert .sg{width:22cqw;height:7.6cqw;display:flex;align-items:flex-end;justify-content:center;padding-bottom:0!important}
+.cert .sg svg{width:100%;height:auto;overflow:visible;margin-bottom:-1.2cqw;transform:scale(1.12);transform-origin:50% 100%}
+.sgt{font:66px "Great Vibes",cursive;fill:#1d3c8f;fill-opacity:0;stroke:#1d3c8f;stroke-width:1.1;stroke-dasharray:1400;stroke-dashoffset:1400}
+.sgf,.sgd{fill:none;stroke:#1d3c8f;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700}
+.sg.go .sgt{animation:sgw 2.2s cubic-bezier(.5,0,.3,1) forwards,sgi .6s 1.7s forwards}
+.sg.go .sgf{animation:sgw 1s 2.1s ease-out forwards}.sg.go .sgd{animation:sgw .5s 2.9s ease-out forwards}.sgd{stroke-width:1.6;opacity:.85}
+@keyframes sgw{to{stroke-dashoffset:0}}@keyframes sgi{to{fill-opacity:1}}
+@media (prefers-reduced-motion:reduce){.sg .sgt,.sg .sgf,.sg .sgd{animation:none!important;stroke-dashoffset:0;fill-opacity:1}}
+@media print{.sg .sgt,.sg .sgf,.sg .sgd{animation:none!important;stroke-dashoffset:0!important;fill-opacity:1!important}}
+body.printing .sg .sgt,body.printing .sg .sgf,body.printing .sg .sgd{animation:none!important;stroke-dashoffset:0!important;fill-opacity:1!important}
+.pdfnote{margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--gold);background:var(--paper);font-size:15px;line-height:1.5;max-width:62ch}
 .cert .seal{width:12cqw;height:15cqw;filter:drop-shadow(0 .5cqw .7cqw rgba(90,63,0,.35))}
 .cert .ft{margin-top:1.4cqw;font:400 1cqw var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .cert .smp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);font:500 12cqw var(--s);color:rgba(0,33,71,.05);pointer-events:none;white-space:nowrap;letter-spacing:.1em;text-transform:uppercase}
