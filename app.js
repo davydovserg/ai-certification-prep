@@ -219,7 +219,7 @@ function certHTML(o){
     <div class="col">${signature()}<span>${T("cSign")}</span></div>
    </div>
    <div class="ft">${T("cNum")} ${o.cid} · ${T("cScore")} ${o.score} · ${T("cLessons")} ${o.lessons}</div>
-  </div></div>`;
+  </div></div><p class="czh">${T("tapZoom")}</p>`;
 }
 function cert(id,d){
   const c=cOf(id),e=st.ex[id],n=qTotal(d),k=need(n),open=e&&e.best>=k,L=st.lang;
@@ -250,7 +250,20 @@ function route(keep){
 }
 addEventListener("hashchange",()=>route());
 staticText();route();
-}
 /* signature draws itself when the certificate scrolls into view */
 const sgIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("go");sgIO.unobserve(e.target)}}),{threshold:.4}):null;
 new MutationObserver(()=>document.querySelectorAll(".cert .sg:not(.go):not([data-o])").forEach(el=>{el.dataset.o=1;sgIO?sgIO.observe(el):el.classList.add("go")})).observe(document.body,{childList:true,subtree:true});
+/* phone: tap the certificate to see it full screen, turned sideways */
+const czMQ=matchMedia("(max-width:700px)");
+function czClose(){const o=document.querySelector(".cz");if(o){o.remove();document.documentElement.style.overflow=""}}
+document.addEventListener("click",e=>{
+  if(document.querySelector(".cz")){czClose();return}
+  const c=e.target.closest(".cert");if(!c||!czMQ.matches||e.target.closest("input,button,a"))return;
+  const o=document.createElement("div");o.className="cz";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+  o.innerHTML=`<button type="button" class="czx" aria-label="${T("close")}">×</button>`;
+  const k=c.cloneNode(true);k.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));o.appendChild(k);
+  document.body.appendChild(o);document.documentElement.style.overflow="hidden";
+});
+addEventListener("keydown",e=>{if(e.key==="Escape")czClose()});
+
+}
