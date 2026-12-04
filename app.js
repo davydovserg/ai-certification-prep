@@ -46,8 +46,8 @@ function runGen(){
     if(k>=steps.length){setTimeout(()=>{if(my!==genRun)return;k=0;gen.innerHTML='<span class="cur"></span>';tick()},4200);return}
     const w=steps.slice(0,k).map(s=>s[0]);
     ctx.textContent=(w.join(" ")||T("panelStart"))+" …";
-    cands.innerHTML=cand(steps[k][1]);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>cands.querySelectorAll(".tr i").forEach((el,i)=>el.style.width=steps[k][1][i][1]+"%")));
+    const sk=steps[k][1];cands.innerHTML=cand(sk);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>cands.querySelectorAll(".tr i").forEach((el,i)=>el.style.width=sk[i][1]+"%")));
     setTimeout(()=>{if(my!==genRun)return;const ww=steps.slice(0,k+1).map(s=>s[0]);gen.innerHTML=ww.map((x,i)=>i===ww.length-1?`<i>${x}</i>`:x).join(" ")+'<span class="cur"></span>';k++;setTimeout(tick,850)},1150);
   };
   tick();
